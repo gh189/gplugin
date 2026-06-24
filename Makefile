@@ -52,6 +52,7 @@ run-all: build-all
 
 clean:
 	rm -f plugin/greeter-plugin remote-plugin/remote-greeter-plugin host
+	rm -f proto/greeter.pb.go proto/greeter_grpc.pb.go
 	rm -f python-plugin/greeter_pb2.py python-plugin/greeter_pb2_grpc.py
 	rm -f python-plugin/grpc_controller_pb2.py python-plugin/grpc_controller_pb2_grpc.py
 
