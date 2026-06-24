@@ -16,8 +16,8 @@ import (
 	"google.golang.org/grpc/health"
 	healthpb "google.golang.org/grpc/health/grpc_health_v1"
 
-	proto "lplugin/proto"
-	"lplugin/shared"
+	proto "gplugin/proto"
+	"gplugin/shared"
 )
 
 // remoteGreeterImpl is the concrete Greeter implementation for the remote plugin.
@@ -70,4 +70,3 @@ func main() {
 		log.Fatalf("gRPC server stopped with error: %v", err)
 	}
 }
-

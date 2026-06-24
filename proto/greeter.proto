@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package greeter;
 
-option go_package = "lplugin/proto";
+option go_package = "gplugin/proto";
 
 service Greeter {
   rpc Greet(GreetRequest) returns (GreetResponse);

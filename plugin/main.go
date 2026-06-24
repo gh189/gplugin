@@ -8,7 +8,7 @@ import (
 
 	goplugin "github.com/hashicorp/go-plugin"
 
-	"lplugin/shared"
+	"gplugin/shared"
 )
 
 // greeterImpl is the concrete implementation of the Greeter interface that

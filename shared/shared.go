@@ -8,7 +8,7 @@ import (
 	goplugin "github.com/hashicorp/go-plugin"
 	"google.golang.org/grpc"
 
-	proto "lplugin/proto"
+	proto "gplugin/proto"
 )
 
 // Handshake is a common handshake that is shared between the host and plugins.
@@ -83,4 +83,3 @@ func (s *GRPCServer) Greet(ctx context.Context, req *proto.GreetRequest) (*proto
 	}
 	return &proto.GreetResponse{Message: msg}, nil
 }
-

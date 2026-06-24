@@ -15,7 +15,7 @@ import (
 	hclog "github.com/hashicorp/go-hclog"
 	goplugin "github.com/hashicorp/go-plugin"
 
-	"lplugin/shared"
+	"gplugin/shared"
 )
 
 func main() {

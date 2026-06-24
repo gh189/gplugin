@@ -5,6 +5,10 @@ host
 plugin/greeter-plugin
 remote-plugin/remote-greeter-plugin
 
+# Go generated proto stubs
+proto/greeter.pb.go
+proto/greeter_grpc.pb.go
+
 # Python generated proto stubs and cache
 python-plugin/greeter_pb2.py
 python-plugin/greeter_pb2_grpc.py

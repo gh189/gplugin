@@ -1,4 +1,4 @@
-# lplugin – hashicorp/go-plugin + gRPC example
+# gplugin – hashicorp/go-plugin + gRPC example
 
 A Go project that demonstrates **three plugin transports** using [hashicorp/go-plugin](https://github.com/hashicorp/go-plugin) and gRPC:
 
@@ -13,7 +13,7 @@ A Go project that demonstrates **three plugin transports** using [hashicorp/go-p
 ## Directory layout
 
 ```
-lplugin/
+gplugin/
 ├── proto/
 │   ├── greeter.proto              # Protobuf service definition
 │   ├── greeter.pb.go              # Generated message types

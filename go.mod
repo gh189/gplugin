@@ -1,4 +1,4 @@
-module lplugin
+module gplugin
 
 go 1.26.4
 
