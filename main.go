@@ -1,9 +1,8 @@
-// main is the host application. It demonstrates two plugin transports:
+// main is the host application. It demonstrates three plugin transports:
 //
-//  1. LOCAL plugin  – launched as a subprocess, communicates over a Unix domain
-//     socket via gRPC (managed by hashicorp/go-plugin).
-//  2. REMOTE plugin – a separately-started TCP gRPC server; the host connects
-//     using go-plugin's ReattachConfig so no subprocess is spawned.
+//  1. LOCAL Go plugin     – subprocess, Unix domain socket + gRPC.
+//  2. REMOTE Go plugin    – pre-started TCP gRPC server, ReattachConfig.
+//  3. LOCAL Python plugin – subprocess, Unix domain socket + gRPC (cross-lang).
 package main
 
 import (
@@ -106,6 +105,45 @@ func main() {
 		msg, err := remoteGreeter.Greet(name)
 		if err != nil {
 			log.Fatalf("remote: Greet(%q) failed: %v", name, err)
+		}
+		fmt.Printf("  Response: %s\n", msg)
+	}
+
+	// ─── PYTHON plugin (Unix socket) ─────────────────────────────────────────
+	// The Python plugin is a subprocess just like the Go local plugin.
+	// go-plugin launches it, reads the handshake line from its stdout, then
+	// dials the Unix socket that the Python gRPC server is listening on.
+	fmt.Println("\n=== PYTHON plugin (Unix socket + gRPC) ===")
+
+	// Run  python3 -u greeter_plugin.py  from inside python-plugin/ so that
+	// the generated greeter_pb2 / greeter_pb2_grpc modules are on sys.path.
+	pythonCmd := exec.Command("python3", "-u", "greeter_plugin.py")
+	pythonCmd.Dir = "python-plugin"
+
+	pythonClient := goplugin.NewClient(&goplugin.ClientConfig{
+		HandshakeConfig:  shared.Handshake,
+		Plugins:          shared.PluginMap,
+		Cmd:              pythonCmd,
+		AllowedProtocols: []goplugin.Protocol{goplugin.ProtocolGRPC},
+		Logger:           logger,
+	})
+	defer pythonClient.Kill()
+
+	pythonRPC, err := pythonClient.Client()
+	if err != nil {
+		log.Fatalf("python: failed to create RPC client: %v", err)
+	}
+
+	pythonRaw, err := pythonRPC.Dispense("greeter")
+	if err != nil {
+		log.Fatalf("python: failed to dispense plugin: %v", err)
+	}
+
+	pythonGreeter := pythonRaw.(shared.Greeter)
+	for _, name := range names {
+		msg, err := pythonGreeter.Greet(name)
+		if err != nil {
+			log.Fatalf("python: Greet(%q) failed: %v", name, err)
 		}
 		fmt.Printf("  Response: %s\n", msg)
 	}
