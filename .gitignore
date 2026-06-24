@@ -1,4 +1,13 @@
 .idea
+
+# Built binaries
+host
 plugin/greeter-plugin
 remote-plugin/remote-greeter-plugin
-host
+
+# Python generated proto stubs and cache
+python-plugin/greeter_pb2.py
+python-plugin/greeter_pb2_grpc.py
+python-plugin/grpc_controller_pb2.py
+python-plugin/grpc_controller_pb2_grpc.py
+python-plugin/__pycache__/
