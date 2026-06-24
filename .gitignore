@@ -1,1 +1,5 @@
 .idea
+
+host
+remote-plugin/remote-greeter-plugin
+plugin/greeter-plugin
