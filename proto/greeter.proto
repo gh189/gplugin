@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package greeter;
+
+option go_package = "lplugin/proto";
+
+service Greeter {
+  rpc Greet(GreetRequest) returns (GreetResponse);
+}
+
+message GreetRequest {
+  string name = 1;
+}
+
+message GreetResponse {
+  string message = 1;
+}
+
